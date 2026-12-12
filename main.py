@@ -1,4 +1,8 @@
-"""Write the honest restart popup line to /output/entry.txt."""
+"""Write the honest restart popup line to /output/entry.txt.
+
+The line is capped at 199 characters by the bounty gate; it is kept
+shorter than that so the popup reads in one glance.
+"""
 
 LINE = (
     "Restart required to install updates. Yes, now: mid-screen-share, "
@@ -10,6 +14,7 @@ LINE = (
 def main() -> None:
     import os
 
+    assert 1 <= len(LINE) <= 199, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
